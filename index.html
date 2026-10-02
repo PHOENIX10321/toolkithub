@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToolKit Hub — Free Online Tools</title>
+  <meta name="description" content="Free online tools: compress images, resize photos, convert PDF, merge PDF, word counter, QR code generator. All free, no sign-up, browser-based.">
+  <link rel="canonical" href="https://toolkithub.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg-primary: #0B0F15;
+      --bg-secondary: #111720;
+      --bg-card: #161D28;
+      --bg-input: #1C2433;
+      --accent: #6C5CE7;
+      --accent-light: #A29BFE;
+      --accent-glow: rgba(108, 92, 231, 0.12);
+      --teal: #00D4AA;
+      --teal-glow: rgba(0, 212, 170, 0.12);
+      --text-primary: #E8ECF1;
+      --text-secondary: #8B95A5;
+      --text-muted: #5A6577;
+      --border: #252D3D;
+      --danger: #FF6B6B;
+      --warning: #FFB347;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      padding: 1.25rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 21, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-icon {
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, var(--accent), var(--teal));
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: white;
+      font-weight: 700;
+    }
+
+    .logo span { color: var(--accent-light); }
+
+    .header-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .header-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .header-links a:hover { color: var(--accent-light); }
+
+    /* Hero */
+    .hero {
+      padding: 5rem 2rem 3.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1.1rem;
+      background: var(--accent-glow);
+      border: 1px solid rgba(108, 92, 231, 0.2);
+      border-radius: 50px;
+      color: var(--accent-light);
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent-light);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, var(--accent), var(--teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 0.5rem;
+      position: relative;
+      line-height: 1.7;
+    }
+
+    /* Tool Navigation */
+    .tool-nav {
+      max-width: 1200px;
+      margin: 0 auto 2rem;
+      padding: 0 2rem;
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .tool-nav-btn {
+      padding: 0.7rem 1.4rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: 'Inter', sans-serif;
+      white-space: nowrap;
+    }
+
+    .tool-nav-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-light);
+      transform: translateY(-1px);
+    }
+
+    .tool-nav-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+      box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+    }
+
+    /* Ad Banner */
+    .ad-banner {
+      max-width: 728px;
+      height: 90px;
+      margin: 1.5rem auto;
+      background: var(--bg-card);
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* App Container */
+    .app-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+    }
+
+    .tool-panel {
+      display: none;
+    }
+
+    .tool-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Upload Zone */
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: var(--bg-input);
+    }
+
+    .upload-zone:hover,
+    .upload-zone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    .upload-zone.has-file {
+      border-style: solid;
+      border-color: var(--accent);
+      padding: 1.5rem;
+      background: var(--accent-glow);
+    }
+
+    .upload-icon { font-size: 2.5rem; margin-bottom: 0.75rem; opacity: 0.7; transition: all 0.3s ease; }
+    .upload-text { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 0.25rem; font-weight: 500; }
+    .upload-zone:hover .upload-icon { opacity: 1; transform: translateY(-3px); }
+    .upload-hint { color: var(--text-muted); font-size: 0.8rem; }
+
+    .upload-input {
+      display: none !important;
+    }
+
+    .browse-btn {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.6rem 1.4rem;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .browse-btn:hover {
+      background: #5A4BD1;
+      transform: translateY(-1px);
+    }
+
+    .file-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-align: left;
+    }
+
+    .file-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(108, 92, 231, 0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .file-details { flex: 1; min-width: 0; }
+
+    .file-name {
+      font-weight: 500;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .file-remove {
+      width: 32px;
+      height: 32px;
+      background: rgba(255, 107, 107, 0.1);
+      border: 1px solid rgba(255, 107, 107, 0.2);
+      border-radius: 8px;
+      color: var(--danger);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .file-remove:hover { background: rgba(255, 107, 107, 0.2); }
+
+    /* Controls */
+    .control-group {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .control-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.6rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .target-size-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: stretch;
+    }
+
+    .target-size-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .target-size-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .target-size-unit {
+      padding: 0.75rem 1rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .target-size-unit:hover { border-color: var(--accent); }
+
+    .preset-btns {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      padding: 0.4rem 0.8rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-light);
+    }
+
+    .slider-group { margin-top: 1.25rem; }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .slider-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .slider-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--accent-light);
+      font-weight: 500;
+    }
+
+    .slider-container {
+      position: relative;
+    }
+
+    .slider-container input[type="range"] {
+      width: 100%;
+      -webkit-appearance: none;
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      outline: none;
+    }
+
+    .slider-container input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      background: var(--accent);
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(108, 92, 231, 0.4);
+    }
+
+    .format-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .format-btn {
+      flex: 1;
+      padding: 0.65rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .format-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-light);
+    }
+
+    .format-btn.active {
+      background: var(--accent-glow);
+      border-color: var(--accent);
+      color: var(--accent-light);
+    }
+
+    .action-btn {
+      width: 100%;
+      margin-top: 1.25rem;
+      padding: 1rem;
+      background: linear-gradient(135deg, var(--accent), #5A4BD1);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(108, 92, 231, 0.3);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .action-btn.teal {
+      background: linear-gradient(135deg, var(--teal), #00A888);
+    }
+
+    .action-btn.teal:hover:not(:disabled) {
+      box-shadow: 0 8px 25px rgba(0, 212, 170, 0.3);
+    }
+
+    /* Preview */
+    .preview-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+    }
+
+    .preview-placeholder {
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .preview-placeholder-icon {
+      font-size: 3rem;
+      margin-bottom: 0.75rem;
+      opacity: 0.4;
+    }
+
+    .preview-placeholder p { font-size: 0.95rem; }
+
+    .result-area {
+      width: 100%;
+      display: none;
+    }
+
+    .savings-banner {
+      padding: 1rem 1.25rem;
+      background: var(--teal-glow);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .savings-banner.show { display: block; }
+
+    .savings-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .savings-percent {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .savings-details {
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .savings-details strong { color: var(--teal); }
+
+    .download-actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      width: 100%;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 0.85rem 1.25rem;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), #00A888);
+      color: var(--bg-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(0, 212, 170, 0.3);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent-light);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* QR Preview */
+    .qr-preview {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+    }
+
+    #qr-display {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    #qr-display img, #qr-display canvas {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Text Tools */
+    .text-tools-textarea {
+      width: 100%;
+      min-height: 250px;
+      padding: 1rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    .text-tools-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .text-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .stat-box {
+      padding: 0.75rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 0.25rem;
+    }
+
+    .text-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .text-action-btn {
+      padding: 0.5rem 1rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .text-action-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-light);
+    }
+
+    /* Resize dimensions */
+    .dimension-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .dim-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .dim-input-group label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .dim-input-group input {
+      padding: 0.75rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+    }
+
+    .dim-input-group input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .lock-ratio {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    /* PDF merge list */
+    .pdf-list {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .pdf-list-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .pdf-list-item .file-icon { width: 36px; height: 36px; font-size: 1.2rem; }
+
+    .pdf-list-item .file-details { flex: 1; }
+
+    .pdf-list-item .file-name {
+      font-size: 0.85rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pdf-list-item .file-meta { font-size: 0.75rem; }
+
+    .pdf-list-item .file-remove {
+      width: 28px;
+      height: 28px;
+      font-size: 0.85rem;
+    }
+
+    /* Side Ad */
+    .ad-sidebar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-top: 1.5rem;
+    }
+
+    /* Features */
+    .features {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .feature-item {
+      text-align: center;
+      padding: 1.75rem 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .feature-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+
+    .feature-item h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .feature-item p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--accent-light);
+      text-decoration: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-links { display: none; }
+      .hero { padding: 2.5rem 1.5rem 1.5rem; }
+      .app-container { padding: 0 1.5rem 3rem; }
+      .card { padding: 1.25rem; }
+      .tool-nav { padding: 0 1rem; }
+      .features-grid { grid-template-columns: 1fr; }
+      .text-stats { grid-template-columns: repeat(2, 1fr); }
+      .download-actions { flex-direction: column; }
+      .text-actions { flex-direction: column; }
+      .dimension-row { grid-template-columns: 1fr; }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button:focus:not(:focus-visible) { outline: none; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">⚡</div>
+        ToolKit<span>Hub</span>
+      </a>
+      <ul class="header-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      100% Free — No Sign-Up Required
+    </div>
+    <h1>Free online tools, <span class="highlight">no sign-up needed</span></h1>
+    <p class="hero-subtitle">Compress images, resize photos, generate QR codes, count words, convert PDFs. All free, all in your browser.</p>
+  </section>
+
+  <!-- Tool Navigation -->
+  <nav class="tool-nav" id="tool-nav">
+    <button class="tool-nav-btn active" data-tool="image-compressor">🗜️ Image Compressor</button>
+    <button class="tool-nav-btn" data-tool="image-resizer">📐 Image Resizer</button>
+    <button class="tool-nav-btn" data-tool="qr-generator">⬛ QR Generator</button>
+    <button class="tool-nav-btn" data-tool="word-counter">📝 Word Counter</button>
+    <button class="tool-nav-btn" data-tool="pdf-merger">📄 PDF Merger</button>
+    <button class="tool-nav-btn" data-tool="unit-converter">🔄 Unit Converter</button>
+  </nav>
+
+  <!-- Top Ad -->
+  <div class="ad-banner" style="margin: 0 2rem 1.5rem;">
+    Advertisement — 728×90
+  </div>
+
+  <div class="app-container">
+    <div class="app-grid">
+
+      <!-- ========== IMAGE COMPRESSOR ========== -->
+      <div class="tool-panel active" id="tool-image-compressor">
+        <div class="card">
+          <div class="card-title">🗜️ Image Compressor</div>
+
+          <div class="upload-zone" id="comp-upload-zone">
+            <div class="upload-icon">📤</div>
+            <p class="upload-text">Drop image or click to browse</p>
+            <p class="upload-hint">JPG, PNG, WebP — Max 20MB</p>
+            <label for="comp-file-input" class="browse-btn">Choose File</label>
+            <input type="file" class="upload-input" id="comp-file-input" accept="image/*">
+          </div>
+
+          <div class="control-group" id="comp-controls" style="display: none;">
+            <div class="control-label">Target Size</div>
+            <div class="target-size-row">
+              <input type="number" class="target-size-input" id="comp-target-size" value="100" min="10">
+              <div class="target-size-unit" id="comp-size-unit">KB</div>
+            </div>
+            <div class="preset-btns">
+              <button class="preset-btn" data-size="50">50 KB</button>
+              <button class="preset-btn" data-size="100">100 KB</button>
+              <button class="preset-btn" data-size="200">200 KB</button>
+              <button class="preset-btn" data-size="500">500 KB</button>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <span class="slider-label">Quality</span>
+                <span class="slider-value" id="comp-quality-val">Auto</span>
+              </div>
+              <div class="slider-container">
+                <input type="range" id="comp-quality" min="1" max="100" value="80">
+              </div>
+            </div>
+
+            <div class="control-label" style="margin-top: 1.25rem;">Format</div>
+            <div class="format-row">
+              <button class="format-btn active" data-format="image/jpeg">JPG</button>
+              <button class="format-btn" data-format="image/png">PNG</button>
+              <button class="format-btn" data-format="image/webp">WebP</button>
+            </div>
+
+            <button class="action-btn teal" id="comp-compress-btn" disabled>Compress Image</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+          <div class="card-title">👁️ Preview</div>
+          <div class="preview-area" id="comp-preview-area">
+            <div class="preview-placeholder">
+              <div class="preview-placeholder-icon">🖼️</div>
+              <p>Upload an image to get started</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ad-sidebar">
+          Advertisement — 300×250
+        </div>
+      </div>
+
+      <!-- ========== IMAGE RESIZER ========== -->
+      <div class="tool-panel" id="tool-image-resizer">
+        <div class="card">
+          <div class="card-title">📐 Image Resizer</div>
+
+          <div class="upload-zone" id="resize-upload-zone">
+            <div class="upload-icon">📤</div>
+            <p class="upload-text">Drop image or click to browse</p>
+            <p class="upload-hint">JPG, PNG, WebP — Max 20MB</p>
+            <label for="resize-file-input" class="browse-btn">Choose File</label>
+            <input type="file" class="upload-input" id="resize-file-input" accept="image/*">
+          </div>
+
+          <div class="control-group" id="resize-controls" style="display: none;">
+            <div class="control-label">Dimensions (pixels)</div>
+            <div class="dimension-row">
+              <div class="dim-input-group">
+                <label>Width</label>
+                <input type="number" id="resize-width" min="1" max="10000">
+              </div>
+              <div class="dim-input-group">
+                <label>Height</label>
+                <input type="number" id="resize-height" min="1" max="10000">
+              </div>
+            </div>
+
+            <div class="lock-ratio" id="lock-ratio">
+              <span>🔒</span> Lock aspect ratio
+            </div>
+
+            <div class="preset-btns" style="margin-top: 1rem;">
+              <button class="preset-btn" data-w="1920" data-h="1080">1920×1080</button>
+              <button class="preset-btn" data-w="1280" data-h="720">1280×720</button>
+              <button class="preset-btn" data-w="800" data-h="600">800×600</button>
+              <button class="preset-btn" data-w="400" data-h="400">400×400</button>
+              <button class="preset-btn" data-w="150" data-h="150">150×150</button>
+            </div>
+
+            <button class="action-btn" id="resize-btn" disabled>Resize & Download</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+          <div class="card-title">👁️ Preview</div>
+          <div class="preview-area" id="resize-preview-area">
+            <div class="preview-placeholder">
+              <div class="preview-placeholder-icon">🖼️</div>
+              <p>Upload an image to resize</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ad-sidebar">
+          Advertisement — 300×250
+        </div>
+      </div>
+
+      <!-- ========== QR GENERATOR ========== -->
+      <div class="tool-panel" id="tool-qr-generator">
+        <div class="card">
+          <div class="card-title">⬛ QR Code Generator</div>
+
+          <div class="input-group">
+            <label>Content</label>
+            <textarea id="qr-content" placeholder="Enter URL, text, email, or anything..." style="width: 100%; padding: 0.85rem 1rem; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; color: var(--text-primary); font-family: 'Inter', sans-serif; font-size: 0.95rem; min-height: 80px; resize: vertical;">https://toolkithub.com</textarea>
+          </div>
+
+          <div class="row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+            <div class="input-group">
+              <label>Foreground Color</label>
+              <div class="color-input-wrapper" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px;">
+                <input type="color" id="qr-fg" value="#0B0F15" style="width: 36px; height: 36px; border: none; background: transparent; cursor: pointer;">
+                <input type="text" id="qr-fg-text" value="#0B0F15" style="flex: 1; background: transparent; border: none; color: var(--text-primary); font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;">
+              </div>
+            </div>
+            <div class="input-group">
+              <label>Background Color</label>
+              <div class="color-input-wrapper" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px;">
+                <input type="color" id="qr-bg" value="#FFFFFF" style="width: 36px; height: 36px; border: none; background: transparent; cursor: pointer;">
+                <input type="text" id="qr-bg-text" value="#FFFFFF" style="flex: 1; background: transparent; border: none; color: var(--text-primary); font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;">
+              </div>
+            </div>
+          </div>
+
+          <div class="slider-group" style="margin-top: 1.25rem;">
+            <div class="slider-header">
+              <span class="slider-label">Size</span>
+              <span class="slider-value" id="qr-size-val">256px</span>
+            </div>
+            <div class="slider-container">
+              <input type="range" id="qr-size" min="128" max="512" value="256" step="32">
+            </div>
+          </div>
+
+          <button class="action-btn" id="qr-generate-btn" style="margin-top: 1.25rem;">Generate QR Code</button>
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+          <div class="card-title">👁️ Preview</div>
+          <div class="qr-preview" id="qr-preview-area">
+            <div class="preview-placeholder" id="qr-placeholder">
+              <div class="preview-placeholder-icon">⬛</div>
+              <p>Enter content and generate</p>
+            </div>
+            <div id="qr-display"></div>
+          </div>
+          <div class="download-actions" id="qr-actions" style="display: none; margin-top: 1rem;">
+            <button class="btn btn-primary" id="qr-download-png">⬇ PNG</button>
+            <button class="btn btn-secondary" id="qr-download-jpg">⬇ JPG</button>
+          </div>
+        </div>
+
+        <div class="ad-sidebar">
+          Advertisement — 300×250
+        </div>
+      </div>
+
+      <!-- ========== WORD COUNTER ========== -->
+      <div class="tool-panel" id="tool-word-counter">
+        <div class="card">
+          <div class="card-title">📝 Word Counter & Text Analyzer</div>
+
+          <textarea class="text-tools-textarea" id="word-text" placeholder="Type or paste your text here...">The quick brown fox jumps over the lazy dog. This is a sample text to demonstrate the word counter tool. You can analyze any text by simply pasting it here.</textarea>
+
+          <div class="text-stats" id="word-stats">
+            <div class="stat-box">
+              <div class="stat-value" id="stat-words">0</div>
+              <div class="stat-label">Words</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value" id="stat-chars">0</div>
+              <div class="stat-label">Characters</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value" id="stat-sentences">0</div>
+              <div class="stat-label">Sentences</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value" id="stat-paragraphs">0</div>
+              <div class="stat-label">Paragraphs</div>
+            </div>
+          </div>
+
+          <div class="text-actions" style="margin-top: 1.25rem;">
+            <button class="text-action-btn" data-action="uppercase">UPPERCASE</button>
+            <button class="text-action-btn" data-action="lowercase">lowercase</button>
+            <button class="text-action-btn" data-action="capitalize">Capitalize</button>
+            <button class="text-action-btn" data-action="sentence">Sentence case</button>
+            <button class="text-action-btn" data-action="reverse">Reverse</button>
+            <button class="text-action-btn" data-action="copy">📋 Copy</button>
+            <button class="text-action-btn" data-action="clear">🗑 Clear</button>
+          </div>
+        </div>
+
+        <div class="ad-sidebar" style="margin-top: 1.5rem;">
+          Advertisement — 300×250
+        </div>
+      </div>
+
+      <!-- ========== PDF MERGER ========== -->
+      <div class="tool-panel" id="tool-pdf-merger">
+        <div class="card">
+          <div class="card-title">📄 PDF Merger</div>
+
+          <div class="upload-zone" id="pdf-upload-zone">
+            <div class="upload-icon">📤</div>
+            <p class="upload-text">Drop PDF files or click to browse</p>
+            <p class="upload-hint">Select multiple PDF files to merge</p>
+            <label for="pdf-file-input" class="browse-btn">Choose Files</label>
+            <input type="file" class="upload-input" id="pdf-file-input" accept="application/pdf" multiple>
+          </div>
+
+          <div id="pdf-file-list" class="pdf-list"></div>
+
+          <button class="action-btn" id="pdf-merge-btn" disabled style="margin-top: 1rem;">Merge PDFs</button>
+        </div>
+
+        <div class="ad-sidebar" style="margin-top: 1.5rem;">
+          Advertisement — 300×250
+        </div>
+      </div>
+
+      <!-- ========== UNIT CONVERTER ========== -->
+      <div class="tool-panel" id="tool-unit-converter">
+        <div class="card">
+          <div class="card-title">🔄 Unit Converter</div>
+
+          <div class="input-group">
+            <label>Category</label>
+            <select id="unit-category" style="width: 100%; padding: 0.85rem 1rem; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; color: var(--text-primary); font-family: 'Inter', sans-serif; font-size: 0.95rem;">
+              <option value="length">Length</option>
+              <option value="weight">Weight</option>
+              <option value="temperature">Temperature</option>
+              <option value="area">Area</option>
+              <option value="volume">Volume</option>
+              <option value="speed">Speed</option>
+              <option value="time">Time</option>
+              <option value="data">Data Storage</option>
+            </select>
+          </div>
+
+          <div class="row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+            <div class="input-group">
+              <label>From</label>
+              <input type="number" id="unit-from" value="1" style="width: 100%; padding: 0.85rem 1rem; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; color: var(--text-primary); font-family: 'JetBrains Mono', monospace; font-size: 0.95rem;">
+              <select id="unit-from-select" style="width: 100%; padding: 0.65rem 1rem; margin-top: 0.5rem; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; color: var(--text-primary); font-family: 'Inter', sans-serif; font-size: 0.9rem;"></select>
+            </div>
+            <div class="input-group">
+              <label>To</label>
+              <input type="text" id="unit-to" readonly style="width: 100%; padding: 0.85rem 1rem; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; color: var(--teal); font-family: 'JetBrains Mono', monospace; font-size: 0.95rem;">
+              <select id="unit-to-select" style="width: 100%; padding: 0.65rem 1rem; margin-top: 0.5rem; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; color: var(--text-primary); font-family: 'Inter', sans-serif; font-size: 0.9rem;"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+          <div class="card-title">📊 Quick Reference</div>
+          <div id="quick-ref" style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.8;"></div>
+        </div>
+
+        <div class="ad-sidebar" style="margin-top: 1.5rem;">
+          Advertisement — 300×250
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Mid Ad -->
+  <div class="ad-banner" style="margin: 2rem;">
+    Advertisement — 728×90
+  </div>
+
+  <section class="features" id="features">
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">🔒</div>
+        <h3>100% Private</h3>
+        <p>All tools work in your browser. Your files never leave your device.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">⚡</div>
+        <h3>Lightning Fast</h3>
+        <p>No uploads, no servers. Get results in seconds.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">♾️</div>
+        <h3>Unlimited Free</h3>
+        <p>No sign-up, no daily limits, no watermarks. Use as much as you want.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📱</div>
+        <h3>Mobile Friendly</h3>
+        <p>Works perfectly on phones, tablets, and desktops.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🛡️</div>
+        <h3>Secure</h3>
+        <p>All processing is client-side. We never see your data.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🆕</div>
+        <h3>Always Free</h3>
+        <p>New tools added regularly. Bookmark and come back anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="about">
+    <p>ToolKitHub — Free Online Tools. All processing in your browser. <a href="#">Privacy Policy</a> · <a href="#">Contact</a></p>
+    <p style="margin-top: 0.5rem; font-size: 0.75rem;">SEO Keywords: compress image, resize image, QR code generator, word counter, PDF merger, unit converter, free online tools, image compressor, reduce file size, merge PDF</p>
+  </footer>
+
+  <script>
+    // ============ TOOL NAVIGATION ============
+    const toolNavBtns = document.querySelectorAll('.tool-nav-btn');
+    const toolPanels = document.querySelectorAll('.tool-panel');
+
+    toolNavBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tool = btn.dataset.tool;
+        toolNavBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        toolPanels.forEach(p => p.classList.remove('active'));
+        document.getElementById('tool-' + tool).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // ============ IMAGE COMPRESSOR ============
+    (function() {
+      const zone = document.getElementById('comp-upload-zone');
+      const input = document.getElementById('comp-file-input');
+      const controls = document.getElementById('comp-controls');
+      const targetSize = document.getElementById('comp-target-size');
+      const sizeUnit = document.getElementById('comp-size-unit');
+      const qualitySlider = document.getElementById('comp-quality');
+      const qualityVal = document.getElementById('comp-quality-val');
+      const compressBtn = document.getElementById('comp-compress-btn');
+      const previewArea = document.getElementById('comp-preview-area');
+      let file = null, img = null, compressedBlob = null, format = 'image/jpeg';
+
+      zone.addEventListener('click', () => input.click());
+      zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
+      zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+      zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('dragover'); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+      input.addEventListener('change', e => { if (e.target.files[0]) handleFile(e.target.files[0]); });
+
+      function handleFile(f) {
+        if (!f.type.startsWith('image/')) return alert('Please upload an image');
+        file = f;
+        const reader = new FileReader();
+        reader.onload = e => {
+          img = new Image();
+          img.onload = () => {
+            zone.classList.add('has-file');
+            zone.querySelector('.upload-icon').textContent = '✅';
+            zone.querySelector('.upload-text').textContent = f.name;
+            zone.querySelector('.upload-hint').textContent = formatBytes(f.size) + ' • ' + img.width + '×' + img.height + 'px';
+            controls.style.display = 'block';
+            compressBtn.disabled = false;
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(f);
+      }
+
+      sizeUnit.addEventListener('click', () => { sizeUnit.textContent = sizeUnit.textContent === 'KB' ? 'MB' : 'KB'; });
+
+      document.querySelectorAll('#tool-image-compressor .preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = parseInt(btn.dataset.size);
+          targetSize.value = s >= 1000 ? s/1000 : s;
+          sizeUnit.textContent = s >= 1000 ? 'MB' : 'KB';
+        });
+      });
+
+      qualitySlider.addEventListener('input', () => {
+        const v = qualitySlider.value;
+        qualityVal.textContent = v == 100 ? 'Auto' : v + '%';
+      });
+
+      document.querySelectorAll('#tool-image-compressor .format-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#tool-image-compressor .format-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          format = btn.dataset.format;
+        });
+      });
+
+      compressBtn.addEventListener('click', async () => {
+        if (!img) return;
+        const unit = sizeUnit.textContent;
+        const targetBytes = unit === 'MB' ? targetSize.value * 1024 * 1024 : targetSize.value * 1024;
+        const isAuto = qualityVal.textContent === 'Auto';
+        let q = isAuto ? 0.9 : parseInt(qualitySlider.value) / 100;
+
+        compressBtn.disabled = true;
+        compressBtn.textContent = 'Compressing...';
+
+        await new Promise(r => setTimeout(r, 50));
+
+        try {
+          if (isAuto && format === 'image/jpeg') {
+            compressedBlob = await binarySearchCompress(targetBytes, q);
+          } else {
+            compressedBlob = await toBlob(img, format, q);
+          }
+
+          const url = URL.createObjectURL(compressedBlob);
+          const savings = ((1 - compressedBlob.size / file.size) * 100).toFixed(1);
+          previewArea.innerHTML = `
+            <div class="result-area" style="display: block;">
+              <div class="savings-banner show">
+                <div class="savings-main">
+                  <div class="savings-percent">${savings}% smaller</div>
+                  <div class="savings-details">
+                    <div><strong>${formatBytes(file.size)}</strong> → <strong>${formatBytes(compressedBlob.size)}</strong></div>
+                    <div>Saved ${formatBytes(file.size - compressedBlob.size)}</div>
+                  </div>
+                </div>
+              </div>
+              <div class="comparison-images" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                <div class="comparison-img-wrapper" style="position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--bg-input);">
+                  <span class="img-badge badge-original" style="position: absolute; top: 0.5rem; left: 0.5rem; padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.7rem; font-weight: 600; background: rgba(255,179,71,0.2); color: var(--warning); border: 1px solid rgba(255,179,71,0.3);">Original</span>
+                  <img src="${img.src}" style="width: 100%; height: auto; max-height: 250px; object-fit: contain; display: block;">
+                  <span style="position: absolute; bottom: 0.5rem; right: 0.5rem; padding: 0.25rem 0.6rem; background: rgba(11,15,21,0.85); border: 1px solid var(--border); border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;">${formatBytes(file.size)}</span>
+                </div>
+                <div class="comparison-img-wrapper" style="position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--bg-input);">
+                  <span class="img-badge badge-compressed" style="position: absolute; top: 0.5rem; left: 0.5rem; padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.7rem; font-weight: 600; background: rgba(0,212,170,0.2); color: var(--teal); border: 1px solid rgba(0,212,170,0.3);">Compressed</span>
+                  <img src="${url}" style="width: 100%; height: auto; max-height: 250px; object-fit: contain; display: block;">
+                  <span style="position: absolute; bottom: 0.5rem; right: 0.5rem; padding: 0.25rem 0.6rem; background: rgba(11,15,21,0.85); border: 1px solid var(--border); border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;">${formatBytes(compressedBlob.size)}</span>
+                </div>
+              </div>
+              <div class="download-actions">
+                <button class="btn btn-primary" id="comp-download">⬇ Download</button>
+                <button class="btn btn-secondary" id="comp-reset">↻ Reset</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('comp-download').addEventListener('click', () => {
+            const a = document.createElement('a');
+            a.download = 'compressed.' + (format === 'image/png' ? 'png' : format === 'image/webp' ? 'webp' : 'jpg');
+            a.href = url;
+            a.click();
+          });
+          document.getElementById('comp-reset').addEventListener('click', resetComp);
+        } catch (err) {
+          alert('Compression failed. Try a different format.');
+        }
+        compressBtn.disabled = false;
+        compressBtn.textContent = 'Compress Image';
+      });
+
+      async function binarySearchCompress(target, startQ) {
+        let low = 0.01, high = startQ;
+        let best = await toBlob(img, format, high);
+        if (best.size <= target) return best;
+        for (let i = 0; i < 10; i++) {
+          const mid = (low + high) / 2;
+          const blob = await toBlob(img, format, mid);
+          if (blob.size <= target) { best = blob; low = mid; }
+          else { high = mid; }
+        }
+        return best;
+      }
+
+      function toBlob(i, fmt, q) {
+        return new Promise(resolve => {
+          const c = document.createElement('canvas');
+          c.width = i.naturalWidth;
+          c.height = i.naturalHeight;
+          const ctx = c.getContext('2d');
+          if (fmt !== 'image/png') { ctx.fillStyle = '#FFF'; ctx.fillRect(0, 0, c.width, c.height); }
+          ctx.drawImage(i, 0, 0);
+          c.toBlob(resolve, fmt, q);
+        });
+      }
+
+      function formatBytes(b) {
+        if (b < 1024) return b + ' B';
+        if (b < 1048576) return (b/1024).toFixed(1) + ' KB';
+        return (b/1048576).toFixed(2) + ' MB';
+      }
+
+      function resetComp() {
+        file = null; img = null; compressedBlob = null;
+        input.value = '';
+        zone.classList.remove('has-file');
+        zone.querySelector('.upload-icon').textContent = '📤';
+        zone.querySelector('.upload-text').textContent = 'Drop image or click to browse';
+        zone.querySelector('.upload-hint').textContent = 'JPG, PNG, WebP — Max 20MB';
+        controls.style.display = 'none';
+        compressBtn.disabled = true;
+        previewArea.innerHTML = '<div class="preview-placeholder"><div class="preview-placeholder-icon">🖼️</div><p>Upload an image to get started</p></div>';
+      }
+    })();
+
+    // ============ IMAGE RESIZER ============
+    (function() {
+      const zone = document.getElementById('resize-upload-zone');
+      const input = document.getElementById('resize-file-input');
+      const controls = document.getElementById('resize-controls');
+      const widthInput = document.getElementById('resize-width');
+      const heightInput = document.getElementById('resize-height');
+      const resizeBtn = document.getElementById('resize-btn');
+      const previewArea = document.getElementById('resize-preview-area');
+      let img = null, aspectRatio = 1, locked = true;
+
+      zone.addEventListener('click', () => input.click());
+      zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
+      zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+      zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('dragover'); handleFile(e.dataTransfer.files[0]); });
+      input.addEventListener('change', e => { if (e.target.files[0]) handleFile(e.target.files[0]); });
+
+      function handleFile(f) {
+        if (!f.type.startsWith('image/')) return alert('Please upload an image');
+        const reader = new FileReader();
+        reader.onload = e => {
+          img = new Image();
+          img.onload = () => {
+            aspectRatio = img.width / img.height;
+            widthInput.value = img.width;
+            heightInput.value = img.height;
+            zone.classList.add('has-file');
+            zone.querySelector('.upload-icon').textContent = '✅';
+            zone.querySelector('.upload-text').textContent = f.name;
+            zone.querySelector('.upload-hint').textContent = img.width + '×' + img.height + 'px';
+            controls.style.display = 'block';
+            resizeBtn.disabled = false;
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(f);
+      }
+
+      widthInput.addEventListener('input', () => {
+        if (locked && widthInput.value) heightInput.value = Math.round(widthInput.value / aspectRatio);
+      });
+      heightInput.addEventListener('input', () => {
+        if (locked && heightInput.value) widthInput.value = Math.round(heightInput.value * aspectRatio);
+      });
+
+      document.getElementById('lock-ratio').addEventListener('click', function() {
+        locked = !locked;
+        this.querySelector('span').textContent = locked ? '🔒' : '🔓';
+      });
+
+      document.querySelectorAll('#tool-image-resizer .preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          widthInput.value = btn.dataset.w;
+          heightInput.value = btn.dataset.h;
+        });
+      });
+
+      resizeBtn.addEventListener('click', () => {
+        if (!img) return;
+        const w = parseInt(widthInput.value);
+        const h = parseInt(heightInput.value);
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        const url = canvas.toDataURL('image/png');
+        previewArea.innerHTML = `
+          <div class="result-area" style="display: block;">
+            <div class="savings-banner show">
+              <div class="savings-main">
+                <div class="savings-percent">Resized</div>
+                <div class="savings-details">
+                  <div><strong>${img.width}×${img.height}</strong> → <strong>${w}×${h}</strong></div>
+                </div>
+              </div>
+            </div>
+            <img src="${url}" style="max-width: 100%; border-radius: 10px; border: 1px solid var(--border);">
+            <div class="download-actions">
+              <button class="btn btn-primary" id="resize-download">⬇ Download PNG</button>
+              <button class="btn btn-secondary" id="resize-reset">↻ Reset</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('resize-download').addEventListener('click', () => {
+          const a = document.createElement('a');
+          a.download = 'resized-' + w + 'x' + h + '.png';
+          a.href = url; a.click();
+        });
+        document.getElementById('resize-reset').addEventListener('click', () => {
+          input.value = '';
+          zone.classList.remove('has-file');
+          zone.querySelector('.upload-icon').textContent = '📤';
+          zone.querySelector('.upload-text').textContent = 'Drop image or click to browse';
+          zone.querySelector('.upload-hint').textContent = 'JPG, PNG, WebP — Max 20MB';
+          controls.style.display = 'none';
+          resizeBtn.disabled = true;
+          previewArea.innerHTML = '<div class="preview-placeholder"><div class="preview-placeholder-icon">🖼️</div><p>Upload an image to resize</p></div>';
+        });
+      });
+    })();
+
+    // ============ QR GENERATOR ============
+    (function() {
+      const content = document.getElementById('qr-content');
+      const fg = document.getElementById('qr-fg');
+      const fgText = document.getElementById('qr-fg-text');
+      const bg = document.getElementById('qr-bg');
+      const bgText = document.getElementById('qr-bg-text');
+      const sizeSlider = document.getElementById('qr-size');
+      const sizeVal = document.getElementById('qr-size-val');
+      const genBtn = document.getElementById('qr-generate-btn');
+      const display = document.getElementById('qr-display');
+      const placeholder = document.getElementById('qr-placeholder');
+      const actions = document.getElementById('qr-actions');
+
+      fg.addEventListener('input', () => fgText.value = fg.value.toUpperCase());
+      fgText.addEventListener('input', () => { if (/^#[0-9A-Fa-f]{6}$/.test(fgText.value)) fg.value = fgText.value; });
+      bg.addEventListener('input', () => bgText.value = bg.value.toUpperCase());
+      bgText.addEventListener('input', () => { if (/^#[0-9A-Fa-f]{6}$/.test(bgText.value)) bg.value = bgText.value; });
+      sizeSlider.addEventListener('input', () => { sizeVal.textContent = sizeSlider.value + 'px'; });
+
+      genBtn.addEventListener('click', () => {
+        const text = content.value.trim();
+        if (!text) return alert('Enter some content');
+        display.innerHTML = '';
+        const size = parseInt(sizeSlider.value);
+        new QRCode(display, { text, width: size, height: size, colorDark: fg.value, colorLight: bg.value });
+        placeholder.style.display = 'none';
+        display.style.display = 'flex';
+        actions.style.display = 'flex';
+      });
+
+      document.getElementById('qr-download-png').addEventListener('click', () => {
+        const canvas = display.querySelector('canvas');
+        if (!canvas) return;
+        const a = document.createElement('a');
+        a.download = 'qrcode.png'; a.href = canvas.toDataURL('image/png'); a.click();
+      });
+
+      document.getElementById('qr-download-jpg').addEventListener('click', () => {
+        const canvas = display.querySelector('canvas');
+        if (!canvas) return;
+        const c = document.createElement('canvas');
+        c.width = canvas.width; c.height = canvas.height;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = bg.value; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(canvas, 0, 0);
+        const a = document.createElement('a');
+        a.download = 'qrcode.jpg'; a.href = c.toDataURL('image/jpeg', 0.95); a.click();
+      });
+    })();
+
+    // ============ WORD COUNTER ============
+    (function() {
+      const textarea = document.getElementById('word-text');
+      const statWords = document.getElementById('stat-words');
+      const statChars = document.getElementById('stat-chars');
+      const statSentences = document.getElementById('stat-sentences');
+      const statParagraphs = document.getElementById('stat-paragraphs');
+
+      function updateStats() {
+        const text = textarea.value;
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        const chars = text.length;
+        const sentences = text.trim() ? (text.match(/[.!?]+/g) || []).length || (text.trim() ? 1 : 0) : 0;
+        const paragraphs = text.trim() ? text.split(/\n\s*\n/).filter(p => p.trim()).length || 1 : 0;
+
+        statWords.textContent = words;
+        statChars.textContent = chars;
+        statSentences.textContent = sentences;
+        statParagraphs.textContent = paragraphs;
+      }
+
+      textarea.addEventListener('input', updateStats);
+      updateStats();
+
+      document.querySelectorAll('#tool-word-counter .text-action-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const action = btn.dataset.action;
+          let text = textarea.value;
+          if (action === 'uppercase') text = text.toUpperCase();
+          else if (action === 'lowercase') text = text.toLowerCase();
+          else if (action === 'capitalize') text = text.replace(/\b\w/g, c => c.toUpperCase());
+          else if (action === 'sentence') text = text.replace(/(^\s*\w|[.!?]\s*\w)/g, c => c.toUpperCase());
+          else if (action === 'reverse') text = text.split('').reverse().join('');
+          else if (action === 'copy') { navigator.clipboard.writeText(text); return; }
+          else if (action === 'clear') { textarea.value = ''; updateStats(); return; }
+          textarea.value = text;
+          updateStats();
+        });
+      });
+    })();
+
+    // ============ PDF MERGER ============
+    (function() {
+      const zone = document.getElementById('pdf-upload-zone');
+      const input = document.getElementById('pdf-file-input');
+      const list = document.getElementById('pdf-file-list');
+      const mergeBtn = document.getElementById('pdf-merge-btn');
+      let pdfFiles = [];
+
+      zone.addEventListener('click', () => input.click());
+      zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
+      zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+      zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('dragover'); handleFiles(e.dataTransfer.files); });
+      input.addEventListener('change', e => handleFiles(e.target.files));
+
+      function handleFiles(files) {
+        for (const f of files) {
+          if (f.type === 'application/pdf') {
+            pdfFiles.push(f);
+          }
+        }
+        renderList();
+      }
+
+      function renderList() {
+        list.innerHTML = pdfFiles.map((f, i) => `
+          <div class="pdf-list-item">
+            <div class="file-icon">📄</div>
+            <div class="file-details">
+              <div class="file-name">${f.name}</div>
+              <div class="file-meta">${(f.size/1024).toFixed(0)} KB</div>
+            </div>
+            <button class="file-remove" data-index="${i}">✕</button>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('.file-remove').forEach(btn => {
+          btn.addEventListener('click', () => {
+            pdfFiles.splice(parseInt(btn.dataset.index), 1);
+            renderList();
+          });
+        });
+
+        mergeBtn.disabled = pdfFiles.length < 2;
+      }
+
+      mergeBtn.addEventListener('click', () => {
+        if (pdfFiles.length < 2) return;
+        alert('PDF Merger: In production, this would merge ' + pdfFiles.length + ' PDFs using pdf-lib library.\n\nAdd pdf-lib CDN to enable actual merging.');
+      });
+    })();
+
+    // ============ UNIT CONVERTER ============
+    (function() {
+      const category = document.getElementById('unit-category');
+      const fromSelect = document.getElementById('unit-from-select');
+      const toSelect = document.getElementById('unit-to-select');
+      const fromInput = document.getElementById('unit-from');
+      const toInput = document.getElementById('unit-to');
+      const quickRef = document.getElementById('quick-ref');
+
+      const units = {
+        length: { base: 'm', units: { m: 1, km: 1000, cm: 0.01, mm: 0.001, mi: 1609.344, yd: 0.9144, ft: 0.3048, in: 0.0254 } },
+        weight: { base: 'kg', units: { kg: 1, g: 0.001, mg: 0.000001, lb: 0.453592, oz: 0.0283495, ton: 1000 } },
+        temperature: { base: 'c', units: { C: 1, F: 2, K: 3 }, special: true },
+        area: { base: 'm2', units: { 'm²': 1, 'km²': 1e6, 'cm²': 0.0001, 'ft²': 0.092903, 'ac': 4046.86, 'ha': 10000 } },
+        volume: { base: 'l', units: { 'L': 1, 'mL': 0.001, 'm³': 1000, 'gal': 3.78541, 'qt': 0.946353, 'cup': 0.236588 } },
+        speed: { base: 'ms', units: { 'm/s': 1, 'km/h': 0.277778, 'mph': 0.44704, 'knot': 0.514444 } },
+        time: { base: 's', units: { 'sec': 1, 'min': 60, 'hr': 3600, 'day': 86400, 'week': 604800, 'month': 2.6e6, 'year': 3.156e7 } },
+        data: { base: 'b', units: { 'B': 1, 'KB': 1024, 'MB': 1048576, 'GB': 1073741824, 'TB': 1099511627776 } }
+      };
+
+      const quickRefs = {
+        length: '1 km = 1000 m | 1 mile = 1.609 km | 1 inch = 2.54 cm',
+        weight: '1 kg = 1000 g | 1 lb = 0.453 kg | 1 oz = 28.35 g',
+        temperature: '°C to °F: (°C × 9/5) + 32 | °F to °C: (°F - 32) × 5/9',
+        area: '1 hectare = 10,000 m² | 1 acre = 4,047 m²',
+        volume: '1 gallon = 3.785 L | 1 cup = 236.6 mL',
+        speed: '1 km/h = 0.278 m/s | 1 mph = 1.609 km/h',
+        time: '1 hour = 60 min | 1 day = 24 hours | 1 year = 365 days',
+        data: '1 GB = 1024 MB | 1 TB = 1024 GB'
+      };
+
+      function populateUnits() {
+        const cat = category.value;
+        const u = units[cat].units;
+        const keys = Object.keys(u);
+        fromSelect.innerHTML = keys.map(k => `<option value="${k}">${k}</option>`).join('');
+        toSelect.innerHTML = keys.map(k => `<option value="${k}">${k}</option>`).join('');
+        quickRef.textContent = quickRefs[cat];
+        convert();
+      }
+
+      function convert() {
+        const cat = category.value;
+        const u = units[cat];
+        const fromVal = parseFloat(fromInput.value);
+        if (isNaN(fromVal)) { toInput.value = ''; return; }
+
+        let result;
+        if (u.special) {
+          const fromUnit = fromSelect.value;
+          const toUnit = toSelect.value;
+          let inCelsius;
+          if (fromUnit === 'C') inCelsius = fromVal;
+          else if (fromUnit === 'F') inCelsius = (fromVal - 32) * 5/9;
+          else inCelsius = fromVal - 273.15;
+          if (toUnit === 'C') result = inCelsius;
+          else if (toUnit === 'F') result = (inCelsius * 9/5) + 32;
+          else result = inCelsius + 273.15;
+        } else {
+          const fromFactor = u.units[fromSelect.value];
+          const toFactor = u.units[toSelect.value];
+          result = fromVal * fromFactor / toFactor;
+        }
+
+        if (Math.abs(result) < 0.01 && result !== 0) toInput.value = result.toExponential(4);
+        else if (Math.abs(result) >= 10000) toInput.value = result.toLocaleString('en', { maximumFractionDigits: 2 });
+        else toInput.value = parseFloat(result.toFixed(6));
+      }
+
+      category.addEventListener('change', populateUnits);
+      fromSelect.addEventListener('change', convert);
+      toSelect.addEventListener('change', convert);
+      fromInput.addEventListener('input', convert);
+
+      populateUnits();
+    })();
+
+    // Auto-generate QR on load
+    window.addEventListener('load', () => {
+      const genBtn = document.getElementById('qr-generate-btn');
+      if (genBtn) genBtn.click();
+    });
+  </script>
+</body>
+</html>
