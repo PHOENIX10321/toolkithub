@@ -932,6 +932,9 @@
 
     .hidden { display: none !important; }
   </style>
+<script defer src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script defer src="./developer-tools.js"></script>
+  <script defer src="./pdf-tools.js"></script>
 </head>
 <body>
   <header>
@@ -964,6 +967,7 @@
     <button class="tool-nav-btn" data-tool="word-counter">📝 Word Counter</button>
     <button class="tool-nav-btn" data-tool="pdf-merger">📄 PDF Merger</button>
     <button class="tool-nav-btn" data-tool="unit-converter">🔄 Unit Converter</button>
+    <button class="tool-nav-btn" data-tool="developer-tools">Developer Tools</button>
   </nav>
 
   <!-- Top Ad -->
@@ -1215,6 +1219,26 @@
 
         <div class="ad-sidebar" style="margin-top: 1.5rem;">
           Advertisement — 300×250
+        </div>
+      </div>
+
+      <!-- ========== DEVELOPER TOOLS ========== -->
+      <div class="tool-panel" id="tool-developer-tools">
+        <div class="card">
+          <h2 class="card-title">JSON &amp; Base64 tools</h2>
+          <label for="dev-input">Input</label>
+          <textarea class="text-tools-textarea" id="dev-input" spellcheck="false" placeholder="Enter JSON or text"></textarea>
+          <div class="text-actions">
+            <button class="text-action-btn" data-dev-action="format">Format JSON</button>
+            <button class="text-action-btn" data-dev-action="minify">Minify JSON</button>
+            <button class="text-action-btn" data-dev-action="encode">Encode Base64</button>
+            <button class="text-action-btn" data-dev-action="decode">Decode Base64</button>
+            <button class="text-action-btn" data-dev-action="clear">Clear</button>
+          </div>
+          <p id="dev-status" role="status" aria-live="polite"></p>
+          <label for="dev-output">Output</label>
+          <textarea class="text-tools-textarea" id="dev-output" readonly spellcheck="false"></textarea>
+          <button class="text-action-btn" data-dev-action="copy">Copy output</button>
         </div>
       </div>
 
@@ -1618,6 +1642,7 @@
       genBtn.addEventListener('click', () => {
         const text = content.value.trim();
         if (!text) return alert('Enter some content');
+        if (typeof QRCode !== 'function') return alert('QR library could not load. Please check your connection and retry.');
         display.innerHTML = '';
         const size = parseInt(sizeSlider.value);
         new QRCode(display, { text, width: size, height: size, colorDark: fg.value, colorLight: bg.value });
@@ -1694,6 +1719,7 @@
       const list = document.getElementById('pdf-file-list');
       const mergeBtn = document.getElementById('pdf-merge-btn');
       let pdfFiles = [];
+      let merging = false;
 
       zone.addEventListener('click', () => input.click());
       zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
@@ -1711,30 +1737,60 @@
       }
 
       function renderList() {
-        list.innerHTML = pdfFiles.map((f, i) => `
-          <div class="pdf-list-item">
-            <div class="file-icon">📄</div>
-            <div class="file-details">
-              <div class="file-name">${f.name}</div>
-              <div class="file-meta">${(f.size/1024).toFixed(0)} KB</div>
-            </div>
-            <button class="file-remove" data-index="${i}">✕</button>
-          </div>
-        `).join('');
-
-        list.querySelectorAll('.file-remove').forEach(btn => {
-          btn.addEventListener('click', () => {
-            pdfFiles.splice(parseInt(btn.dataset.index), 1);
+        list.replaceChildren();
+        pdfFiles.forEach((f, i) => {
+          const item = document.createElement('div');
+          item.className = 'pdf-list-item';
+          const details = document.createElement('div');
+          details.className = 'file-details';
+          const name = document.createElement('div');
+          name.className = 'file-name';
+          name.textContent = f.name;
+          const meta = document.createElement('div');
+          meta.className = 'file-meta';
+          meta.textContent = (f.size / 1024).toFixed(0) + ' KB';
+          details.append(name, meta);
+          const remove = document.createElement('button');
+          remove.className = 'file-remove';
+          remove.textContent = '×';
+          remove.setAttribute('aria-label', 'Remove ' + f.name);
+          remove.addEventListener('click', () => {
+            pdfFiles.splice(i, 1);
             renderList();
           });
+          item.append(details, remove);
+          list.append(item);
         });
-
-        mergeBtn.disabled = pdfFiles.length < 2;
+        mergeBtn.disabled = merging || pdfFiles.length < 2;
       }
 
-      mergeBtn.addEventListener('click', () => {
-        if (pdfFiles.length < 2) return;
-        alert('PDF Merger: In production, this would merge ' + pdfFiles.length + ' PDFs using pdf-lib library.\n\nAdd pdf-lib CDN to enable actual merging.');
+      mergeBtn.addEventListener('click', async () => {
+        if (merging || pdfFiles.length < 2) return;
+        if (!window.PDFLib || !window.ToolkitPdf) {
+          alert('PDF library could not load. Please check your connection and retry.');
+          return;
+        }
+        const selected = [...pdfFiles];
+        merging = true;
+        mergeBtn.disabled = true;
+        mergeBtn.textContent = 'Merging…';
+        try {
+          const merged = await ToolkitPdf.mergePdfFiles(selected);
+          const url = URL.createObjectURL(new Blob([merged], { type: 'application/pdf' }));
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'merged.pdf';
+          document.body.append(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 30000);
+        } catch (err) {
+          alert('Unable to merge these PDFs. Check for damaged or password-protected files.');
+        } finally {
+          merging = false;
+          mergeBtn.textContent = 'Merge PDFs';
+          renderList();
+        }
       });
     })();
 
@@ -1818,7 +1874,7 @@
     // Auto-generate QR on load
     window.addEventListener('load', () => {
       const genBtn = document.getElementById('qr-generate-btn');
-      if (genBtn) genBtn.click();
+      if (genBtn && typeof QRCode === 'function') genBtn.click();
     });
   </script>
 </body>
