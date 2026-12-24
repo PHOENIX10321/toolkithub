@@ -3,9 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ToolKit Hub — Free Online Tools</title>
-  <meta name="description" content="Free online tools: compress images, resize photos, convert PDF, merge PDF, word counter, QR code generator. All free, no sign-up, browser-based.">
+  <title>ToolkitHub – Free PDF, Image, QR & Developer Tools</title>
+  <meta name="description" content="Free browser-based tools to compress and resize images, merge PDFs, create QR codes, count words, convert units, format JSON and encode Base64. No sign-up required.">
   <link rel="canonical" href="https://toolkithub-nine.vercel.app/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0B0F15">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ToolkitHub – Free PDF, Image, QR &amp; Developer Tools">
+  <meta property="og:description" content="Compress images, merge PDFs, create QR codes, format JSON and more. Free browser-based utilities with no sign-up.">
+  <meta property="og:url" content="https://toolkithub-nine.vercel.app/">
+  <meta property="og:site_name" content="ToolkitHub">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ToolkitHub","url":"https://toolkithub-nine.vercel.app/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser-based image, PDF, QR, text and developer utilities. MIT-licensed source code."}</script>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
@@ -931,6 +942,30 @@
     button:focus:not(:focus-visible) { outline: none; }
 
     .hidden { display: none !important; }
+    /* Compact workspace layout */
+    header { padding: 0.85rem 2rem; }
+    .hero { padding: 3rem 1.5rem 1.75rem; }
+    .hero h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); max-width: 850px; margin-inline: auto; }
+    .hero-subtitle { max-width: 670px; }
+    .tool-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); max-width: 1130px; padding: 0 1.5rem; gap: .6rem; margin-bottom: 1.25rem; scroll-margin-top: 80px; }
+    .tool-nav-btn { white-space: normal; min-height: 58px; padding: .65rem .75rem; text-align: center; border-radius: 12px; }
+    .tool-nav-btn.active { background: #27234d; border-color: #A29BFE; color: #F3F1FF; box-shadow: none; }
+    .app-container { max-width: 1130px; padding: 0 1.5rem 2rem; }
+    .features { padding: 2rem 1.5rem; max-width: 1130px; }
+    .feature-item { text-align: left; padding: 1.15rem; }
+    .feature-icon { font-size: 1.35rem; }
+    @media (max-width: 520px) {
+      header { padding: .85rem 1rem; }
+      .hero { padding: 2rem 1rem 1.25rem; }
+      .tool-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 1rem; }
+      .tool-nav-btn { font-size: .82rem; min-height: 48px; }
+      .app-container { padding: 0 1rem 1rem; }
+      .card { padding: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
+    }
   </style>
 <script defer src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script defer src="./developer-tools.js"></script>
@@ -944,7 +979,8 @@
         ToolKit<span>Hub</span>
       </a>
       <ul class="header-links">
-        <li><a href="#features">Features</a></li>
+        <li><a href="#tool-nav">Tools</a></li>
+        <li><a href="https://github.com/PHOENIX10321/toolkithub">Source code</a></li>
         <li><a href="#about">About</a></li>
       </ul>
     </div>
@@ -953,27 +989,22 @@
   <section class="hero">
     <div class="hero-badge">
       <span class="badge-dot"></span>
-      100% Free — No Sign-Up Required
+      Free &amp; open source
     </div>
-    <h1>Free online tools, <span class="highlight">no sign-up needed</span></h1>
-    <p class="hero-subtitle">Compress images, resize photos, generate QR codes, count words, convert PDFs. All free, all in your browser.</p>
+    <h1>Everyday tools. <span class="highlight">Right in your browser.</span></h1>
+    <p class="hero-subtitle">Compress images, merge PDFs, generate QR codes, format JSON and more. Choose a tool below — no account required.</p>
   </section>
 
   <!-- Tool Navigation -->
-  <nav class="tool-nav" id="tool-nav">
-    <button class="tool-nav-btn active" data-tool="image-compressor">🗜️ Image Compressor</button>
-    <button class="tool-nav-btn" data-tool="image-resizer">📐 Image Resizer</button>
-    <button class="tool-nav-btn" data-tool="qr-generator">⬛ QR Generator</button>
-    <button class="tool-nav-btn" data-tool="word-counter">📝 Word Counter</button>
-    <button class="tool-nav-btn" data-tool="pdf-merger">📄 PDF Merger</button>
-    <button class="tool-nav-btn" data-tool="unit-converter">🔄 Unit Converter</button>
-    <button class="tool-nav-btn" data-tool="developer-tools">Developer Tools</button>
+  <nav class="tool-nav" id="tool-nav" aria-label="Choose a tool">
+    <button class="tool-nav-btn active" data-tool="image-compressor" aria-pressed="true">🗜️ Image Compressor</button>
+    <button class="tool-nav-btn" data-tool="image-resizer" aria-pressed="false">📐 Image Resizer</button>
+    <button class="tool-nav-btn" data-tool="qr-generator" aria-pressed="false">⬛ QR Generator</button>
+    <button class="tool-nav-btn" data-tool="word-counter" aria-pressed="false">📝 Word Counter</button>
+    <button class="tool-nav-btn" data-tool="pdf-merger" aria-pressed="false">📄 PDF Merger</button>
+    <button class="tool-nav-btn" data-tool="unit-converter" aria-pressed="false">🔄 Unit Converter</button>
+    <button class="tool-nav-btn" data-tool="developer-tools" aria-pressed="false">Developer Tools</button>
   </nav>
-
-  <!-- Top Ad -->
-  <div class="ad-banner" style="margin: 0 2rem 1.5rem;">
-    Advertisement — 728×90
-  </div>
 
   <div class="app-container">
     <div class="app-grid">
@@ -1034,10 +1065,6 @@
             </div>
           </div>
         </div>
-
-        <div class="ad-sidebar">
-          Advertisement — 300×250
-        </div>
       </div>
 
       <!-- ========== IMAGE RESIZER ========== -->
@@ -1090,10 +1117,6 @@
               <p>Upload an image to resize</p>
             </div>
           </div>
-        </div>
-
-        <div class="ad-sidebar">
-          Advertisement — 300×250
         </div>
       </div>
 
@@ -1151,10 +1174,6 @@
             <button class="btn btn-secondary" id="qr-download-jpg">⬇ JPG</button>
           </div>
         </div>
-
-        <div class="ad-sidebar">
-          Advertisement — 300×250
-        </div>
       </div>
 
       <!-- ========== WORD COUNTER ========== -->
@@ -1193,10 +1212,6 @@
             <button class="text-action-btn" data-action="clear">🗑 Clear</button>
           </div>
         </div>
-
-        <div class="ad-sidebar" style="margin-top: 1.5rem;">
-          Advertisement — 300×250
-        </div>
       </div>
 
       <!-- ========== PDF MERGER ========== -->
@@ -1215,10 +1230,6 @@
           <div id="pdf-file-list" class="pdf-list"></div>
 
           <button class="action-btn" id="pdf-merge-btn" disabled style="margin-top: 1rem;">Merge PDFs</button>
-        </div>
-
-        <div class="ad-sidebar" style="margin-top: 1.5rem;">
-          Advertisement — 300×250
         </div>
       </div>
 
@@ -1279,18 +1290,9 @@
           <div class="card-title">📊 Quick Reference</div>
           <div id="quick-ref" style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.8;"></div>
         </div>
-
-        <div class="ad-sidebar" style="margin-top: 1.5rem;">
-          Advertisement — 300×250
-        </div>
       </div>
 
     </div>
-  </div>
-
-  <!-- Mid Ad -->
-  <div class="ad-banner" style="margin: 2rem;">
-    Advertisement — 728×90
   </div>
 
   <section class="features" id="features">
@@ -1302,18 +1304,18 @@
       </div>
       <div class="feature-item">
         <div class="feature-icon">⚡</div>
-        <h3>Lightning Fast</h3>
-        <p>No uploads, no servers. Get results in seconds.</p>
+        <h3>Image tools</h3>
+        <p>Compress images to reduce file sizes or resize them to custom dimensions.</p>
       </div>
       <div class="feature-item">
         <div class="feature-icon">♾️</div>
-        <h3>Unlimited Free</h3>
-        <p>No sign-up, no daily limits, no watermarks. Use as much as you want.</p>
+        <h3>PDF and QR tools</h3>
+        <p>Combine PDF files in order or create downloadable QR codes for links and text.</p>
       </div>
       <div class="feature-item">
         <div class="feature-icon">📱</div>
         <h3>Mobile Friendly</h3>
-        <p>Works perfectly on phones, tablets, and desktops.</p>
+        <p>Responsive controls for phones, tablets and desktops.</p>
       </div>
       <div class="feature-item">
         <div class="feature-icon">🛡️</div>
@@ -1322,15 +1324,15 @@
       </div>
       <div class="feature-item">
         <div class="feature-icon">🆕</div>
-        <h3>Always Free</h3>
-        <p>New tools added regularly. Bookmark and come back anytime.</p>
+        <h3>Developer utilities</h3>
+        <p>Format or minify JSON, encode and decode Base64, count words and convert common units.</p>
       </div>
     </div>
   </section>
 
   <footer id="about">
     <p>ToolKitHub — Free Online Tools. <a href="https://github.com/PHOENIX10321/toolkithub">Source code</a> · <a href="https://github.com/PHOENIX10321/toolkithub/issues">Report a bug or request a feature</a> · <a href="#privacy">Privacy information</a></p>
-    <p id="privacy" style="margin-top: 0.75rem; font-size: 0.8rem;">This app processes files locally and does not intentionally send them to a server. Hosting and third-party libraries or fonts may receive normal web request information. Review dependencies before using sensitive files.</p>
+    <p id="privacy" style="margin-top: 0.75rem; font-size: 0.8rem;">This app processes files locally and does not intentionally send them to a server. Hosting and third-party libraries or fonts may receive normal web request information. Vercel Web Analytics measures page views and general visitor information; your file contents and text inputs are not sent by our analytics integration. Review dependencies before using sensitive files.</p>
   </footer>
 
   <script>
@@ -1338,16 +1340,20 @@
     const toolNavBtns = document.querySelectorAll('.tool-nav-btn');
     const toolPanels = document.querySelectorAll('.tool-panel');
 
-    toolNavBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const tool = btn.dataset.tool;
-        toolNavBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        toolPanels.forEach(p => p.classList.remove('active'));
-        document.getElementById('tool-' + tool).classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    function selectTool(tool, updateUrl = false) {
+      const panel = document.getElementById('tool-' + tool);
+      if (!panel || !Array.from(toolNavBtns).some(btn => btn.dataset.tool === tool)) return;
+      toolNavBtns.forEach(btn => {
+        const active = btn.dataset.tool === tool;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
       });
-    });
+      toolPanels.forEach(p => p.classList.toggle('active', p === panel));
+      if (updateUrl) history.replaceState(null, '', '#' + tool);
+    }
+    toolNavBtns.forEach(btn => btn.addEventListener('click', () => selectTool(btn.dataset.tool, true)));
+    window.addEventListener('hashchange', () => selectTool(location.hash.slice(1)));
+    selectTool(location.hash.slice(1));
 
     // ============ IMAGE COMPRESSOR ============
     (function() {

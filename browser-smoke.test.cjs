@@ -38,7 +38,10 @@ test('developer tools and PDF download in Chromium', { timeout: 60000 }, async (
       if (url.includes('pdf-lib@1.17.1')) return route.fulfill({ path: pdfBrowserBundle, contentType: 'application/javascript' });
       return route.abort(); // Isolate the tested tools from unrelated external assets.
     });
-    await page.goto(origin);
+    await page.goto(origin + '/#developer-tools');
+    assert.equal(await page.locator('[data-tool=developer-tools]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('#tool-developer-tools').isVisible(), true);
+    assert.match(await page.title(), /ToolkitHub/);
     await page.locator('[data-tool=developer-tools]').click();
     await page.locator('#dev-input').fill('{"x":2}');
     await page.locator('[data-dev-action=format]').click();
