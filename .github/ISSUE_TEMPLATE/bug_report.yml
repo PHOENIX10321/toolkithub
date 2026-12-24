@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a reproducible problem with a ToolkitHub tool
+title: "[Bug]: "
+body:
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Which tool is affected?
+      options:
+        - Image compressor
+        - Image resizer
+        - QR generator
+        - Word counter
+        - PDF merger
+        - Unit converter
+        - Developer tools
+        - Website or other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Use a non-sensitive sample file if needed. Do not upload personal documents or secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and operating system
+    validations:
+      required: true
