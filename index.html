@@ -934,6 +934,7 @@
   </style>
 <script defer src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script defer src="./developer-tools.js"></script>
+  <script defer src="./pdf-tools.js"></script>
 </head>
 <body>
   <header>
@@ -1641,6 +1642,7 @@
       genBtn.addEventListener('click', () => {
         const text = content.value.trim();
         if (!text) return alert('Enter some content');
+        if (typeof QRCode !== 'function') return alert('QR library could not load. Please check your connection and retry.');
         display.innerHTML = '';
         const size = parseInt(sizeSlider.value);
         new QRCode(display, { text, width: size, height: size, colorDark: fg.value, colorLight: bg.value });
@@ -1764,7 +1766,7 @@
 
       mergeBtn.addEventListener('click', async () => {
         if (merging || pdfFiles.length < 2) return;
-        if (!window.PDFLib) {
+        if (!window.PDFLib || !window.ToolkitPdf) {
           alert('PDF library could not load. Please check your connection and retry.');
           return;
         }
@@ -1773,13 +1775,8 @@
         mergeBtn.disabled = true;
         mergeBtn.textContent = 'Merging…';
         try {
-          const result = await PDFLib.PDFDocument.create();
-          for (const file of selected) {
-            const doc = await PDFLib.PDFDocument.load(await file.arrayBuffer());
-            const pages = await result.copyPages(doc, doc.getPageIndices());
-            for (const page of pages) result.addPage(page);
-          }
-          const url = URL.createObjectURL(new Blob([await result.save()], { type: 'application/pdf' }));
+          const merged = await ToolkitPdf.mergePdfFiles(selected);
+          const url = URL.createObjectURL(new Blob([merged], { type: 'application/pdf' }));
           const link = document.createElement('a');
           link.href = url;
           link.download = 'merged.pdf';
@@ -1877,7 +1874,7 @@
     // Auto-generate QR on load
     window.addEventListener('load', () => {
       const genBtn = document.getElementById('qr-generate-btn');
-      if (genBtn) genBtn.click();
+      if (genBtn && typeof QRCode === 'function') genBtn.click();
     });
   </script>
 </body>

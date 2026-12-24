@@ -19,7 +19,22 @@ The PDF and QR utilities load browser libraries from a CDN. File processing is p
 
 ## Test
 
-With Node.js 22 or later, run `node --test developer-tools.test.cjs`. These tests cover the developer utility functions; PDF and image features require separate browser tests.
+With Node.js 22 or later:
+
+```sh
+npm install --no-save --ignore-scripts pdf-lib@1.17.1
+node --test developer-tools.test.cjs pdf-tools.test.cjs
+```
+
+The tests cover developer utilities and real PDF merging, including page order and invalid inputs. To run the Chromium smoke test (developer tools and PDF download):
+
+```sh
+npm install --no-save --ignore-scripts pdf-lib@1.17.1 playwright@1.62.1
+npx playwright install chromium
+node --test browser-smoke.test.cjs
+```
+
+The smoke test serves PDF-lib from the installed package, without relying on the CDN. QR, image and other tools still require separate regression testing.
 
 ## Contributing
 
@@ -27,4 +42,4 @@ See CONTRIBUTING.md for the development workflow. Report reproducible problems t
 
 ## License
 
-The maintainer should choose and publish an appropriate license after confirming rights to the source and bundled dependencies. Publicly visible source alone does not grant open-source reuse rights.
+ToolkitHub is available under the [MIT License](LICENSE). Third-party libraries remain subject to their own licenses.

@@ -6,4 +6,4 @@
 4. Run the developer utility tests and manually exercise affected browser features.
 5. Include tests for new behavior and document any limitations.
 
-The maintainer reviews proposed changes for correctness, accessibility, privacy, and compatibility. Contribution rights and licensing should be clarified before accepting external code.
+The maintainer reviews proposed changes for correctness, accessibility, privacy, and compatibility. Only contribute code you are entitled to license under the MIT License. Contributions are reviewed before merging.

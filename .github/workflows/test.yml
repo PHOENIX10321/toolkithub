@@ -1,4 +1,4 @@
-name: Developer tools tests
+name: ToolkitHub tests
 on:
   push:
   pull_request:
@@ -12,4 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test developer-tools.test.cjs
+      - run: npm install --no-save --ignore-scripts pdf-lib@1.17.1 playwright@1.62.1
+      - run: node --test developer-tools.test.cjs pdf-tools.test.cjs
+      - run: npx playwright install --with-deps chromium
+      - run: node --test browser-smoke.test.cjs
