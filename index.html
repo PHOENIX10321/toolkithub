@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ToolKit Hub — Free Online Tools</title>
   <meta name="description" content="Free online tools: compress images, resize photos, convert PDF, merge PDF, word counter, QR code generator. All free, no sign-up, browser-based.">
-  <link rel="canonical" href="https://toolkithub.com">
+  <link rel="canonical" href="https://toolkithub-nine.vercel.app/">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
@@ -1010,7 +1010,7 @@
                 <span class="slider-value" id="comp-quality-val">Auto</span>
               </div>
               <div class="slider-container">
-                <input type="range" id="comp-quality" min="1" max="100" value="80">
+                <input type="range" id="comp-quality" min="1" max="100" value="100">
               </div>
             </div>
 
@@ -1104,7 +1104,7 @@
 
           <div class="input-group">
             <label>Content</label>
-            <textarea id="qr-content" placeholder="Enter URL, text, email, or anything..." style="width: 100%; padding: 0.85rem 1rem; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; color: var(--text-primary); font-family: 'Inter', sans-serif; font-size: 0.95rem; min-height: 80px; resize: vertical;">https://toolkithub.com</textarea>
+            <textarea id="qr-content" placeholder="Enter URL, text, email, or anything..." style="width: 100%; padding: 0.85rem 1rem; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; color: var(--text-primary); font-family: 'Inter', sans-serif; font-size: 0.95rem; min-height: 80px; resize: vertical;">https://toolkithub-nine.vercel.app/</textarea>
           </div>
 
           <div class="row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
@@ -1297,8 +1297,8 @@
     <div class="features-grid">
       <div class="feature-item">
         <div class="feature-icon">🔒</div>
-        <h3>100% Private</h3>
-        <p>All tools work in your browser. Your files never leave your device.</p>
+        <h3>Browser-based processing</h3>
+        <p>Image and PDF processing runs in your browser; no file upload to a ToolkitHub server is required.</p>
       </div>
       <div class="feature-item">
         <div class="feature-icon">⚡</div>
@@ -1317,8 +1317,8 @@
       </div>
       <div class="feature-item">
         <div class="feature-icon">🛡️</div>
-        <h3>Secure</h3>
-        <p>All processing is client-side. We never see your data.</p>
+        <h3>Open-source code</h3>
+        <p>Read the MIT-licensed source, report bugs, and suggest improvements on GitHub.</p>
       </div>
       <div class="feature-item">
         <div class="feature-icon">🆕</div>
@@ -1329,8 +1329,8 @@
   </section>
 
   <footer id="about">
-    <p>ToolKitHub — Free Online Tools. All processing in your browser. <a href="#">Privacy Policy</a> · <a href="#">Contact</a></p>
-    <p style="margin-top: 0.5rem; font-size: 0.75rem;">SEO Keywords: compress image, resize image, QR code generator, word counter, PDF merger, unit converter, free online tools, image compressor, reduce file size, merge PDF</p>
+    <p>ToolKitHub — Free Online Tools. <a href="https://github.com/PHOENIX10321/toolkithub">Source code</a> · <a href="https://github.com/PHOENIX10321/toolkithub/issues">Report a bug or request a feature</a> · <a href="#privacy">Privacy information</a></p>
+    <p id="privacy" style="margin-top: 0.75rem; font-size: 0.8rem;">This app processes files locally and does not intentionally send them to a server. Hosting and third-party libraries or fonts may receive normal web request information. Review dependencies before using sensitive files.</p>
   </footer>
 
   <script>
@@ -1362,14 +1362,15 @@
       const previewArea = document.getElementById('comp-preview-area');
       let file = null, img = null, compressedBlob = null, format = 'image/jpeg';
 
-      zone.addEventListener('click', () => input.click());
+      zone.addEventListener('click', e => { if (e.target !== input && !e.target.closest('label')) input.click(); });
       zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
       zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
       zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('dragover'); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
       input.addEventListener('change', e => { if (e.target.files[0]) handleFile(e.target.files[0]); });
 
       function handleFile(f) {
-        if (!f.type.startsWith('image/')) return alert('Please upload an image');
+        if (!f || !f.type.startsWith('image/')) return alert('Please upload an image');
+        if (f.size > 20 * 1024 * 1024) return alert('Image exceeds the 20 MB limit.');
         file = f;
         const reader = new FileReader();
         reader.onload = e => {
@@ -1415,6 +1416,7 @@
         const unit = sizeUnit.textContent;
         const targetBytes = unit === 'MB' ? targetSize.value * 1024 * 1024 : targetSize.value * 1024;
         const isAuto = qualityVal.textContent === 'Auto';
+        if (isAuto && (!Number.isFinite(targetBytes) || targetBytes <= 0)) return alert('Enter a positive target size.');
         let q = isAuto ? 0.9 : parseInt(qualitySlider.value) / 100;
 
         compressBtn.disabled = true;
@@ -1423,25 +1425,30 @@
         await new Promise(r => setTimeout(r, 50));
 
         try {
-          if (isAuto && format === 'image/jpeg') {
+          if (isAuto && (format === 'image/jpeg' || format === 'image/webp')) {
             compressedBlob = await binarySearchCompress(targetBytes, q);
           } else {
             compressedBlob = await toBlob(img, format, q);
           }
 
           const url = URL.createObjectURL(compressedBlob);
-          const savings = ((1 - compressedBlob.size / file.size) * 100).toFixed(1);
+          if (!compressedBlob || compressedBlob.type !== format) throw Error('Unsupported output format');
+          const delta = file.size - compressedBlob.size;
+          const savings = (Math.abs(delta) / file.size * 100).toFixed(1);
+          const sizeText = delta > 0 ? savings + '% smaller' : delta < 0 ? savings + '% larger' : 'Same size';
+          const targetNote = isAuto && compressedBlob.size > targetBytes ? 'Target not reached at the current dimensions and format.' : '';
           previewArea.innerHTML = `
             <div class="result-area" style="display: block;">
               <div class="savings-banner show">
                 <div class="savings-main">
-                  <div class="savings-percent">${savings}% smaller</div>
+                  <div class="savings-percent">${sizeText}</div>
                   <div class="savings-details">
                     <div><strong>${formatBytes(file.size)}</strong> → <strong>${formatBytes(compressedBlob.size)}</strong></div>
-                    <div>Saved ${formatBytes(file.size - compressedBlob.size)}</div>
+                    <div>${delta >= 0 ? 'Saved ' : 'Increased by '}${formatBytes(Math.abs(delta))}</div>
                   </div>
                 </div>
               </div>
+              <p role="status" style="color:var(--text-secondary);margin-bottom:.75rem;">${targetNote}</p>
               <div class="comparison-images" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
                 <div class="comparison-img-wrapper" style="position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--bg-input);">
                   <span class="img-badge badge-original" style="position: absolute; top: 0.5rem; left: 0.5rem; padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.7rem; font-weight: 600; background: rgba(255,179,71,0.2); color: var(--warning); border: 1px solid rgba(255,179,71,0.3);">Original</span>
@@ -1476,8 +1483,10 @@
 
       async function binarySearchCompress(target, startQ) {
         let low = 0.01, high = startQ;
-        let best = await toBlob(img, format, high);
-        if (best.size <= target) return best;
+        const initial = await toBlob(img, format, high);
+        if (initial.size <= target) return initial;
+        let best = await toBlob(img, format, low);
+        if (best.size > target) return best;
         for (let i = 0; i < 10; i++) {
           const mid = (low + high) / 2;
           const blob = await toBlob(img, format, mid);
@@ -1488,14 +1497,14 @@
       }
 
       function toBlob(i, fmt, q) {
-        return new Promise(resolve => {
+        return new Promise((resolve, reject) => {
           const c = document.createElement('canvas');
           c.width = i.naturalWidth;
           c.height = i.naturalHeight;
           const ctx = c.getContext('2d');
           if (fmt !== 'image/png') { ctx.fillStyle = '#FFF'; ctx.fillRect(0, 0, c.width, c.height); }
           ctx.drawImage(i, 0, 0);
-          c.toBlob(resolve, fmt, q);
+          c.toBlob(blob => blob ? resolve(blob) : reject(Error('Unable to encode image')), fmt, q);
         });
       }
 
@@ -1529,14 +1538,15 @@
       const previewArea = document.getElementById('resize-preview-area');
       let img = null, aspectRatio = 1, locked = true;
 
-      zone.addEventListener('click', () => input.click());
+      zone.addEventListener('click', e => { if (e.target !== input && !e.target.closest('label')) input.click(); });
       zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
       zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
       zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('dragover'); handleFile(e.dataTransfer.files[0]); });
       input.addEventListener('change', e => { if (e.target.files[0]) handleFile(e.target.files[0]); });
 
       function handleFile(f) {
-        if (!f.type.startsWith('image/')) return alert('Please upload an image');
+        if (!f || !f.type.startsWith('image/')) return alert('Please upload an image');
+        if (f.size > 20 * 1024 * 1024) return alert('Image exceeds the 20 MB limit.');
         const reader = new FileReader();
         reader.onload = e => {
           img = new Image();
@@ -1577,8 +1587,12 @@
 
       resizeBtn.addEventListener('click', () => {
         if (!img) return;
-        const w = parseInt(widthInput.value);
-        const h = parseInt(heightInput.value);
+        const w = Number(widthInput.value);
+        const h = Number(heightInput.value);
+        if (!Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1 || w > 10000 || h > 10000 || w * h > 40000000) {
+          alert('Enter whole-number dimensions between 1 and 10,000, up to 40 megapixels total.');
+          return;
+        }
         const canvas = document.createElement('canvas');
         canvas.width = w; canvas.height = h;
         const ctx = canvas.getContext('2d');
@@ -1721,7 +1735,7 @@
       let pdfFiles = [];
       let merging = false;
 
-      zone.addEventListener('click', () => input.click());
+      zone.addEventListener('click', e => { if (e.target !== input && !e.target.closest('label')) input.click(); });
       zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
       zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
       zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('dragover'); handleFiles(e.dataTransfer.files); });

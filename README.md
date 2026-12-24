@@ -1,5 +1,9 @@
 # ToolkitHub
 
+**Live website:** [ToolkitHub](https://toolkithub-nine.vercel.app/) (deployment may lag behind the latest source).
+
+[Report a bug or request a feature](https://github.com/PHOENIX10321/toolkithub/issues).
+
 A browser-based collection of everyday file, text, and developer utilities.
 
 ## Features
@@ -26,7 +30,7 @@ npm install --no-save --ignore-scripts pdf-lib@1.17.1
 node --test developer-tools.test.cjs pdf-tools.test.cjs
 ```
 
-The tests cover developer utilities and real PDF merging, including page order and invalid inputs. To run the Chromium smoke test (developer tools and PDF download):
+The tests cover developer utilities and real PDF merging, including page order and invalid inputs. To run the Chromium smoke test (developer tools, PDF download, image resize and compression, text tools, and unit conversion):
 
 ```sh
 npm install --no-save --ignore-scripts pdf-lib@1.17.1 playwright@1.62.1
@@ -34,7 +38,7 @@ npx playwright install chromium
 node --test browser-smoke.test.cjs
 ```
 
-The smoke test serves PDF-lib from the installed package, without relying on the CDN. QR, image and other tools still require separate regression testing.
+The smoke test serves PDF-lib from the installed package, without relying on the CDN. QR generation and additional browser/device combinations still require separate testing.
 
 ## Contributing
 

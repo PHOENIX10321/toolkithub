@@ -64,6 +64,46 @@ test('developer tools and PDF download in Chromium', { timeout: 60000 }, async (
     assert.deepEqual(output.getPages().map(page => page.getWidth()), [100, 200, 300]);
     await page.locator('#pdf-file-list .file-remove').first().click();
     assert.equal(await page.locator('#pdf-merge-btn').isDisabled(), true);
+    await page.locator('[data-tool=word-counter]').click();
+    await page.locator('#word-text').fill('Hello world. Second sentence!');
+    assert.equal(await page.locator('#stat-words').textContent(), '4');
+    assert.equal(await page.locator('#stat-sentences').textContent(), '2');
+    await page.locator('[data-action=uppercase]').click();
+    assert.equal(await page.locator('#word-text').inputValue(), 'HELLO WORLD. SECOND SENTENCE!');
+    await page.locator('[data-tool=unit-converter]').click();
+    await page.locator('#unit-category').selectOption('length');
+    await page.locator('#unit-from-select').selectOption('km');
+    await page.locator('#unit-to-select').selectOption('m');
+    await page.locator('#unit-from').fill('2.5');
+    assert.equal(await page.locator('#unit-to').inputValue(), '2500');
+    await page.locator('#unit-category').selectOption('temperature');
+    await page.locator('#unit-from-select').selectOption('C');
+    await page.locator('#unit-to-select').selectOption('F');
+    await page.locator('#unit-from').fill('100');
+    assert.equal(await page.locator('#unit-to').inputValue(), '212');
+
+    // Generate a harmless image in the test browser; no personal data or external assets.
+    const png = await page.evaluate(() => {
+      const c = document.createElement('canvas'); c.width = 64; c.height = 48;
+      const ctx = c.getContext('2d'); ctx.fillStyle = '#306090'; ctx.fillRect(0, 0, 64, 48);
+      return c.toDataURL('image/png').split(',')[1];
+    });
+    const fixture = { name: 'fixture.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') };
+    await page.locator('[data-tool=image-resizer]').click();
+    await page.locator('#resize-file-input').setInputFiles(fixture);
+    await page.locator('#resize-width').waitFor({ state: 'visible' });
+    await page.locator('#resize-width').fill('32');
+    await page.locator('#resize-btn').click();
+    const [resized] = await Promise.all([page.waitForEvent('download'), page.locator('#resize-download').click()]);
+    const resizedBytes = await fs.readFile(await resized.path());
+    assert.equal(resizedBytes.readUInt32BE(16), 32);
+    assert.equal(resizedBytes.readUInt32BE(20), 24);
+    await page.locator('[data-tool=image-compressor]').click();
+    await page.locator('#comp-file-input').setInputFiles(fixture);
+    await page.locator('#comp-compress-btn').click();
+    const [compressed] = await Promise.all([page.waitForEvent('download'), page.locator('#comp-download').click()]);
+    const jpeg = await fs.readFile(await compressed.path());
+    assert.equal(jpeg[0], 0xff); assert.equal(jpeg[1], 0xd8);
     assert.deepEqual(errors, []);
   } finally {
     if (browser) await browser.close();
