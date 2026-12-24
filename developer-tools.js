@@ -14,7 +14,24 @@
     const binary = atob(input.replace(/\s/g, ''));
     return new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(binary, c => c.charCodeAt(0)));
   }
-  const api = { formatJSON, encodeBase64, decodeBase64 };
+  function encodeURLComponent(input) {
+    return encodeURIComponent(input);
+  }
+  function decodeURLComponent(input) {
+    return decodeURIComponent(input);
+  }
+  function epochToUTC(input, unit) {
+    const value = input.trim();
+    if (!/^[+-]?\d+$/.test(value)) throw new Error('Enter a whole-number Unix timestamp.');
+    const timestamp = Number(value);
+    if (!Number.isSafeInteger(timestamp)) throw new Error('Timestamp is outside the supported range.');
+    if (unit !== 'seconds' && unit !== 'milliseconds') throw new Error('Choose seconds or milliseconds.');
+    const ms = unit === 'seconds' ? timestamp * 1000 : timestamp;
+    const date = new Date(ms);
+    if (!Number.isFinite(date.getTime())) throw new Error('Timestamp is outside the supported date range.');
+    return date.toISOString();
+  }
+  const api = { formatJSON, encodeBase64, decodeBase64, encodeURLComponent, decodeURLComponent, epochToUTC };
   if (typeof module !== 'undefined') module.exports = api;
   if (typeof document === 'undefined') return;
   function init() {
@@ -24,7 +41,10 @@
     if (!input || !output || !status) return;
     const actions = {
       format: s => formatJSON(s), minify: s => formatJSON(s, 0),
-      encode: encodeBase64, decode: decodeBase64
+      encode: encodeBase64, decode: decodeBase64,
+      'url-encode': encodeURLComponent, 'url-decode': decodeURLComponent,
+      'epoch-seconds': s => epochToUTC(s, 'seconds'),
+      'epoch-milliseconds': s => epochToUTC(s, 'milliseconds')
     };
     document.querySelectorAll('[data-dev-action]').forEach(btn => {
       btn.addEventListener('click', async () => {

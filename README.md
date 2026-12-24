@@ -14,6 +14,14 @@ A browser-based collection of everyday file, text, and developer utilities.
 - Client-side PDF merging
 - JSON formatting and minification
 - UTF-8 Base64 encoding and decoding
+- URL component percent-encoding and decoding (literal plus signs are preserved on decoding)
+- Unix timestamps in seconds or milliseconds to ISO 8601 UTC
+
+[Open developer utilities directly](https://toolkithub-nine.vercel.app/#developer-tools) for API debugging and everyday text conversions. Use sample or redacted inputs rather than credentials or private tokens.
+
+## Help improve ToolkitHub
+
+Try a utility using a non-sensitive sample, then share constructive feedback through [GitHub issues](https://github.com/PHOENIX10321/toolkithub/issues). Bug reports with clear reproduction steps, accessibility improvements, and additional tests are welcome.
 
 ## Run locally
 

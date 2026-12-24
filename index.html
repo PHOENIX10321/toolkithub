@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ToolkitHub – Free PDF, Image, QR & Developer Tools</title>
-  <meta name="description" content="Free browser-based tools to compress and resize images, merge PDFs, create QR codes, count words, convert units, format JSON and encode Base64. No sign-up required.">
+  <meta name="description" content="Free browser-based tools to compress and resize images, merge PDFs, create QR codes, count words, convert units, format JSON, encode Base64, encode URL components and convert Unix timestamps. No sign-up required.">
   <link rel="canonical" href="https://toolkithub-nine.vercel.app/">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0B0F15">
@@ -1236,16 +1236,21 @@
       <!-- ========== DEVELOPER TOOLS ========== -->
       <div class="tool-panel" id="tool-developer-tools">
         <div class="card">
-          <h2 class="card-title">JSON &amp; Base64 tools</h2>
+          <h2 class="card-title">Developer utilities</h2>
           <label for="dev-input">Input</label>
-          <textarea class="text-tools-textarea" id="dev-input" spellcheck="false" placeholder="Enter JSON or text"></textarea>
+          <textarea class="text-tools-textarea" id="dev-input" spellcheck="false" placeholder="Enter JSON, text, a URL component, or a Unix timestamp"></textarea>
           <div class="text-actions">
             <button class="text-action-btn" data-dev-action="format">Format JSON</button>
             <button class="text-action-btn" data-dev-action="minify">Minify JSON</button>
             <button class="text-action-btn" data-dev-action="encode">Encode Base64</button>
             <button class="text-action-btn" data-dev-action="decode">Decode Base64</button>
+            <button class="text-action-btn" data-dev-action="url-encode">Encode URL component</button>
+            <button class="text-action-btn" data-dev-action="url-decode">Decode URL component</button>
+            <button class="text-action-btn" data-dev-action="epoch-seconds">Unix seconds to UTC</button>
+            <button class="text-action-btn" data-dev-action="epoch-milliseconds">Unix milliseconds to UTC</button>
             <button class="text-action-btn" data-dev-action="clear">Clear</button>
           </div>
+          <p style="font-size: 0.85rem; margin: 0.75rem 0;">URL tools encode individual query values or path segments, not entire URLs. A literal + remains + when decoding. Timestamps must be whole numbers; choose the correct unit.</p>
           <p id="dev-status" role="status" aria-live="polite"></p>
           <label for="dev-output">Output</label>
           <textarea class="text-tools-textarea" id="dev-output" readonly spellcheck="false"></textarea>
@@ -1325,7 +1330,7 @@
       <div class="feature-item">
         <div class="feature-icon">🆕</div>
         <h3>Developer utilities</h3>
-        <p>Format or minify JSON, encode and decode Base64, count words and convert common units.</p>
+        <p>Format JSON, encode Base64 and URL components, and convert Unix timestamps to UTC.</p>
       </div>
     </div>
   </section>

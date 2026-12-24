@@ -55,6 +55,18 @@ test('developer tools and PDF download in Chromium', { timeout: 60000 }, async (
     await page.locator('#dev-input').fill(encoded);
     await page.locator('[data-dev-action=decode]').click();
     assert.equal(await page.locator('#dev-output').inputValue(), 'नमस्ते 🌟');
+    await page.locator('#dev-input').fill('hello world +');
+    await page.locator('[data-dev-action=url-encode]').click();
+    assert.equal(await page.locator('#dev-output').inputValue(), 'hello%20world%20%2B');
+    await page.locator('#dev-input').fill('hello%20world%20%2B');
+    await page.locator('[data-dev-action=url-decode]').click();
+    assert.equal(await page.locator('#dev-output').inputValue(), 'hello world +');
+    await page.locator('#dev-input').fill('1700000000');
+    await page.locator('[data-dev-action=epoch-seconds]').click();
+    assert.equal(await page.locator('#dev-output').inputValue(), '2023-11-14T22:13:20.000Z');
+    await page.locator('#dev-input').fill('1700000000123');
+    await page.locator('[data-dev-action=epoch-milliseconds]').click();
+    assert.equal(await page.locator('#dev-output').inputValue(), '2023-11-14T22:13:20.123Z');
     await page.locator('[data-tool=pdf-merger]').click();
     assert.equal(await page.locator('#pdf-merge-btn').isDisabled(), true);
     await page.locator('#pdf-file-input').setInputFiles([
